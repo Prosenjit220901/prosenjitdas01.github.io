@@ -103,6 +103,12 @@ main h2 small{font-size:13px; font-weight:500; color:var(--muted);}
 .callout strong{display:block; margin-bottom:2px;}
 .callout span{color:var(--muted); font-size:15px;}
 
+/* THESIS */
+.thesis{border-left:3px solid var(--primary); padding:2px 0 2px 16px;}
+.thesis h3{font-size:17px; font-weight:600; line-height:1.4; margin:0 0 6px;}
+.thesis p{margin:0; color:var(--muted); font-size:15px;}
+.thesis p b{color:var(--text); font-weight:600;}
+
 /* NEWS */
 .news{list-style:none; margin:0; padding:0;}
 .news li{display:grid; grid-template-columns:88px 1fr; gap:16px; padding:9px 0; border-bottom:1px solid var(--border); font-size:15.5px;}
@@ -235,10 +241,14 @@ footer{border-top:1px solid var(--border); padding:24px 0 40px; color:var(--mute
           <strong>Want to learn about my research?</strong>
           <span>Browse my <a href="#papers">publications</a>, or check my profiles on <a href="https://scholar.google.com/citations?user=oZp9aysAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/profile/Prosenjit-Das-14" target="_blank" rel="noopener">ResearchGate</a>.</span>
         </div>
-        <div class="callout">
-          <strong>Want to collaborate?</strong>
-          <span><a class="mail-link" href="mailto:prosenjitdas0929@gmail.com?subject=Research%20collaboration" target="_top">Send me an email</a>; I'm happy to talk about research.</span>
-        </div>
+      </div>
+    </section>
+
+    <section id="thesis">
+      <h2>Undergraduate Thesis</h2>
+      <div class="thesis">
+        <h3>DFU-ViT: A Scratch-Based Vision Transformer for Diabetic Foot Ulcer Classification Using Conventional and Nature-Inspired Hyperparameter Optimization</h3>
+        <p>Supervisor: <b>Professor Dr. Abdullah-Al Nahid</b><br>Electronics and Communication Engineering Discipline, Khulna University, Khulna-9208</p>
       </div>
     </section>
 
@@ -448,21 +458,6 @@ footer{border-top:1px solid var(--border); padding:24px 0 40px; color:var(--mute
     root.setAttribute('data-theme', mode);
     toggle.innerHTML = mode === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
   }
-
-  // If no mail app handles mailto:, the page stays visible; open Gmail compose as a fallback.
-  document.querySelectorAll('a.mail-link').forEach(function(a){
-    a.addEventListener('click', function(){
-      var left = false;
-      var mark = function(){ left = true; };
-      window.addEventListener('blur', mark, {once:true});
-      document.addEventListener('visibilitychange', mark, {once:true});
-      setTimeout(function(){
-        if (!left){
-          window.open('https://mail.google.com/mail/?view=cm&fs=1&to=prosenjitdas0929@gmail.com&su=Research%20collaboration', '_blank', 'noopener');
-        }
-      }, 900);
-    });
-  });
 
   var menuBtn = document.getElementById('menuBtn');
   var navLinks = document.getElementById('navLinks');
