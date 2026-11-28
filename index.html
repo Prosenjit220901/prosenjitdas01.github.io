@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prosenjit Das: ML, Explainable AI &amp; Healthcare</title>
+<meta name="description" content="Prosenjit Das — Electronics & Communication Engineering student, Khulna University. Research in Machine Learning, Explainable AI and healthcare applications.">
+<meta name="theme-color" content="#34495E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.0-1/css/all.min.css">
+
+<style>
+:root{
+  --bg:#FFFFFF; --text:#1F2933; --muted:#616E7C; --border:#E4E7EB;
+  --primary:#34495E; --link:#2B6CB0; --link-hover:#1A4A82;
+  --chip:#F0F4F8; --chip-text:#34495E;
+  --award:#B7791F; --award-bg:#FEF6E0;
+  --pending:#9C4221; --pending-bg:#FDEDE4;
+  --nav-bg:rgba(255,255,255,.92);
+  --font-main:'DM Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; /* change here to swap the site font */
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#12171C; --text:#E4E8EC; --muted:#9AA5B1; --border:#27313B;
+  --primary:#8FA9C4; --link:#7FB2E5; --link-hover:#A9CDF2;
+  --chip:#1B232B; --chip-text:#B8CADB;
+  --award:#F2C14E; --award-bg:#2C2410;
+  --pending:#F4A27A; --pending-bg:#2E1D14;
+  --nav-bg:rgba(18,23,28,.92);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:72px;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-main);
+  font-size:16px; line-height:1.65;
+  transition:background .25s, color .25s;
+}
+a{color:var(--link); text-decoration:none;}
+a:hover{color:var(--link-hover); text-decoration:underline;}
+.skip{position:absolute; left:-999px; top:8px; background:var(--primary); color:#fff; padding:8px 12px; border-radius:6px; z-index:100;}
+.skip:focus{left:8px;}
+.container{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+/* NAV */
+.nav{position:sticky; top:0; z-index:50; background:var(--nav-bg); backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; height:60px;}
+.brand{font-weight:700; font-size:18px; color:var(--text); letter-spacing:-0.01em;}
+.brand:hover{text-decoration:none; color:var(--primary);}
+.nav-links{display:flex; align-items:center; gap:26px; list-style:none; margin:0; padding:0;}
+.nav-links a{color:var(--muted); font-size:15px; font-weight:500;}
+.nav-links a:hover{color:var(--text); text-decoration:none;}
+.icon-btn{
+  width:34px; height:34px; border-radius:50%; border:1px solid var(--border);
+  background:transparent; color:var(--text); cursor:pointer; font-size:14px;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.icon-btn:hover{border-color:var(--primary);}
+#menuBtn{display:none; border:none; font-size:20px; width:auto;}
+
+/* LAYOUT */
+.layout{display:grid; grid-template-columns:300px 1fr; gap:56px; padding:48px 0 32px; align-items:start;}
+.sidebar{position:sticky; top:92px; text-align:left;}
+.avatar{
+  width:220px; height:220px; border-radius:50%; overflow:hidden; position:relative;
+  background:var(--chip); border:1px solid var(--border); margin:0 0 20px;
+}
+.avatar img{width:100%; height:100%; object-fit:cover; display:block; position:relative; z-index:1;}
+.avatar span{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:56px; font-weight:600; color:var(--muted);}
+.sidebar h1{font-size:30px; line-height:1.15; margin:0 0 10px; letter-spacing:-0.02em;}
+.affil{margin:0 0 18px; font-size:15px;}
+.affil .role{font-weight:600; display:block;}
+.affil .org{color:var(--muted); display:block;}
+.cv-btn{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:6px;
+  background:var(--primary); color:#fff !important; font-size:14px; font-weight:500; margin-bottom:18px;
+}
+html[data-theme="dark"] .cv-btn{color:#0E1318 !important;}
+.cv-btn:hover{text-decoration:none; opacity:.9;}
+.contact{font-size:14px; color:var(--muted); margin:0 0 16px; line-height:1.8;}
+.contact i{width:18px; color:var(--muted);}
+.social{display:flex; gap:14px; flex-wrap:wrap; font-size:20px;}
+.social a{color:var(--muted);}
+.social a:hover{color:var(--primary); text-decoration:none;}
+
+/* MAIN */
+main > section{margin-bottom:52px;}
+main h2{
+  font-size:24px; margin:0 0 18px; letter-spacing:-0.01em; padding-bottom:10px;
+  border-bottom:2px solid var(--primary); display:flex; justify-content:space-between; align-items:baseline;
+}
+main h2 small{font-size:13px; font-weight:500; color:var(--muted);}
+.bio p{margin:0 0 16px;}
+.topics{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 24px; padding:0; list-style:none;}
+.topics li{background:var(--chip); color:var(--chip-text); border-radius:99px; padding:4px 13px; font-size:13.5px; font-weight:500;}
+.callouts{display:grid; gap:14px; margin-top:22px;}
+.callout{border-left:3px solid var(--primary); padding:2px 0 2px 16px;}
+.callout strong{display:block; margin-bottom:2px;}
+.callout span{color:var(--muted); font-size:15px;}
+
+/* NEWS */
+.news{list-style:none; margin:0; padding:0;}
+.news li{display:grid; grid-template-columns:88px 1fr; gap:16px; padding:9px 0; border-bottom:1px solid var(--border); font-size:15.5px;}
+.news li:last-child{border-bottom:none;}
+.news time{color:var(--muted); font-variant-numeric:tabular-nums; font-size:14px; padding-top:1px;}
+
+/* PUBLICATIONS */
+.group{font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--primary); margin:30px 0 8px;}
+.group:first-of-type{margin-top:0;}
+.pub{display:grid; grid-template-columns:56px 1fr; gap:14px; padding:14px 0; border-bottom:1px solid var(--border);}
+.pub:last-child{border-bottom:none;}
+.pub .yr{color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; padding-top:2px;}
+.pub h3{font-size:16px; font-weight:600; line-height:1.4; margin:0 0 4px;}
+.pub .au{font-size:14.5px; color:var(--muted); margin:0 0 3px;}
+.pub .au b{color:var(--text); font-weight:600;}
+.pub .ve{font-size:14px; font-style:italic; color:var(--muted); margin:0 0 8px;}
+.tags{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+.tag{
+  display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:500;
+  padding:3px 11px; border-radius:5px; background:var(--chip); color:var(--chip-text);
+}
+a.tag:hover{background:var(--primary); color:#fff; text-decoration:none;}
+html[data-theme="dark"] a.tag:hover{color:#0E1318;}
+.badge{font-size:12px; font-weight:600; padding:3px 10px; border-radius:5px; display:inline-block;}
+.badge.ok{background:var(--award-bg); color:var(--award);}
+.badge.wait{background:var(--pending-bg); color:var(--pending);}
+
+/* SKILLS */
+.skills{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.skills h3{font-size:15px; margin:0 0 8px;}
+.skills ul{margin:0; padding-left:18px; color:var(--muted); font-size:15px;}
+.skills li{margin:3px 0;}
+
+/* AWARDS */
+.awards{list-style:none; margin:0; padding:0;}
+.awards li{display:grid; grid-template-columns:28px 1fr; gap:10px; padding:12px 0; border-bottom:1px solid var(--border);}
+.awards li:last-child{border-bottom:none;}
+.awards i{color:var(--award); font-size:17px; padding-top:3px;}
+.awards strong{display:block;}
+.awards span{color:var(--muted); font-size:15px;}
+
+footer{border-top:1px solid var(--border); padding:24px 0 40px; color:var(--muted); font-size:13.5px; text-align:center;}
+
+/* RESPONSIVE */
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr; gap:32px; padding-top:32px;}
+  .sidebar{position:static; display:grid; grid-template-columns:140px 1fr; gap:0 24px; align-items:start;}
+  .avatar{width:140px; height:140px; grid-row:1 / span 4; margin:0;}
+  .avatar span{font-size:38px;}
+  .sidebar h1{font-size:26px;}
+  .sidebar .contact, .sidebar .social{grid-column:1 / -1; margin-top:14px;}
+}
+@media (max-width:640px){
+  #menuBtn{display:inline-flex;}
+  .nav-links{position:absolute; top:60px; left:0; right:0; flex-direction:column; align-items:flex-start; gap:0; background:var(--bg); border-bottom:1px solid var(--border); padding:6px 24px 12px; display:none;}
+  .nav-links.open{display:flex;}
+  .nav-links li{width:100%; padding:11px 0; border-bottom:1px solid var(--border);}
+  .nav-links li:last-child{border-bottom:none;}
+  .sidebar{grid-template-columns:1fr;}
+  .avatar{grid-row:auto; margin-bottom:16px; width:128px; height:128px;}
+  .skills{grid-template-columns:1fr;}
+  .pub{grid-template-columns:1fr; gap:2px;}
+  .news li{grid-template-columns:1fr; gap:0;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">Prosenjit Das</a>
+    <button class="icon-btn" id="menuBtn" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Home</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#papers">Publications</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container layout" id="top">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="avatar">
+      <span>PD</span>
+      <img src="authors/admin/PROSENJIT.jpg" alt="Prosenjit Das" onerror="this.src='https://prosenjitdas01.github.io/authors/admin/PROSENJIT.jpg'; this.onerror=function(){this.style.display='none';};">
+    </div>
+    <h1>Prosenjit Das</h1>
+    <p class="affil">
+      <span class="role">Undergraduate Student</span>
+      <span class="org">Electronics &amp; Communication Engineering<br>Khulna University</span>
+    </p>
+    <div><a class="cv-btn" href="authors/cv/PROSENJIT_DAS_CV.pdf" download><i class="fas fa-file-alt"></i> Curriculum Vitae (PDF)</a></div>
+    <p class="contact">
+      <i class="fas fa-envelope"></i> <a href="mailto:prosenjitdas0929@gmail.com">prosenjitdas0929@gmail.com</a><br>
+      <i class="fas fa-map-marker-alt"></i> Khulna-9208, Bangladesh
+    </p>
+    <div class="social">
+      <a href="https://scholar.google.com/citations?user=oZp9aysAAAAJ&hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+      <a href="https://www.researchgate.net/profile/Prosenjit-Das-14" target="_blank" rel="noopener" title="ResearchGate" aria-label="ResearchGate"><i class="fab fa-researchgate"></i></a>
+      <a href="https://www.linkedin.com/in/prosenjit-das-83007b252/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://orcid.org/0009-0006-7391-6134" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID"><i class="fab fa-orcid"></i></a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main id="main">
+
+    <section id="about" class="bio">
+      <p>I am a final-year undergraduate student in Electronics &amp; Communication Engineering at Khulna University, Bangladesh.</p>
+      <p>My research focuses on <b>Machine Learning</b>, <b>Vision Transformers</b>, <b>Large Language Models</b>, and <b>Explainable AI</b>, particularly their applications in healthcare and environmental monitoring. I build interpretable models that pair strong predictive performance with explanations people can inspect, using tools such as SHAP and DiCE.</p>
+      <ul class="topics">
+        <li>Machine Learning</li>
+        <li>Explainable AI</li>
+        <li>Vision Transformers</li>
+        <li>Large Language Models</li>
+        <li>Healthcare AI</li>
+        <li>Metaheuristic Optimization</li>
+      </ul>
+
+      <div class="callouts">
+        <div class="callout">
+          <strong>Want to learn about my research?</strong>
+          <span>Browse my <a href="#papers">publications</a>, or check my profiles on <a href="https://scholar.google.com/citations?user=oZp9aysAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/profile/Prosenjit-Das-14" target="_blank" rel="noopener">ResearchGate</a>.</span>
+        </div>
+        <div class="callout">
+          <strong>Want to collaborate?</strong>
+          <span><a href="mailto:prosenjitdas0929@gmail.com">Send me an email</a>; I'm happy to talk about research.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><time>2026</time><span>Paper on gallstone disease classification with SLOA-optimized CatBoost published in <a href="https://doi.org/10.1371/journal.pone.0342945" target="_blank" rel="noopener">PLoS One</a>.</span></li>
+        <li><time>2026</time><span>Survey on prompt engineering techniques in large language models published by Elsevier.</span></li>
+        <li><time>2026</time><span>Paper on explainable hybrid CNN–Vision Transformer for lung cancer classification published at IEEE QPAIN.</span></li>
+        <li><time>2026</time><span>Paper accepted and presented at SPICSCON on aquaculture water quality classification.</span></li>
+        <li><time>2026</time><span>Paper on type 2 diabetes risk prediction accepted at ICCAD.</span></li>
+        <li><time>2026</time><span>Released the KU-Bangla dataset for language modeling and translation on Mendeley Data.</span></li>
+        <li><time>2025</time><span>Received the University Merit Scholarship at Khulna University.</span></li>
+      </ul>
+    </section>
+
+    <section id="papers">
+      <h2>Publications</h2>
+
+      <p class="group">Journal articles</p>
+
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <h3>Gallstone disease classification using SLOA-optimized CatBoost classifier with explainable AI</h3>
+          <p class="au"><b>Prosenjit Das</b>, Md. Ayaj Uddin Khan, Proshenjit Sarker, Abdullah-Al Nahid</p>
+          <p class="ve">PLoS One</p>
+          <div class="tags"><a class="tag" href="https://doi.org/10.1371/journal.pone.0342945" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> Paper</a></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="yr">2025</div>
+        <div>
+          <h3>Dengue fever classification integrating bird swarm algorithm with gradient boosting classifier along with feature selection and SHAP–DiCE based interpretability</h3>
+          <p class="au"><b>Prosenjit Das</b>, Proshenjit Sarker, Jun-Jiat Tiang, Abdullah-Al Nahid</p>
+          <p class="ve">Applied Sciences, Vol. 15, p. 11413, MDPI</p>
+          <div class="tags"><a class="tag" href="https://www.mdpi.com/2076-3417/15/21/11413" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> Paper</a></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="yr">2025</div>
+        <div>
+          <h3>Aquaculture water quality classification using XGBoost classifier model optimized by the Honey Badger Algorithm with SHAP and DiCE-based explanations</h3>
+          <p class="au">SM Naim, <b>Prosenjit Das</b>, Jun-Jiat Tiang, Abdullah-Al Nahid</p>
+          <p class="ve">Water, Vol. 17, p. 2993, MDPI</p>
+          <div class="tags"><a class="tag" href="https://www.mdpi.com/2073-4441/17/20/2993" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> Paper</a></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="yr">2025</div>
+        <div>
+          <h3>Breast cancer prediction using Rotation Forest algorithm along with finding the influential causes</h3>
+          <p class="au"><b>Prosenjit Das</b>, Proshenjit Sarker, Jun-Jiat Tiang, Abdullah-Al Nahid</p>
+          <p class="ve">Bioengineering, Vol. 12, p. 1020, MDPI</p>
+          <div class="tags"><a class="tag" href="https://www.mdpi.com/2306-5354/12/10/1020" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> Paper</a></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <h3>A comprehensive survey of prompt engineering techniques in large language models</h3>
+          <p class="au">Tonmoy Debnath, Md Nurul Absar Siddiky, Muhammad Enayetur Rahman, <b>Prosenjit Das</b>, Antu Kumar Guha, HM Dipu Kabir</p>
+          <p class="ve">Elsevier</p>
+          <div class="tags"><a class="tag" href="https://www.sciencedirect.com/science/article/pii/S1574013726000870" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> Paper</a></div>
+        </div>
+      </div>
+
+      <p class="group">Conferences</p>
+
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <h3>An explainable hybrid CNN–Vision Transformer framework for lung cancer classification on LungHist700</h3>
+          <p class="au">Tonmoy Debnath, <b>Prosenjit Das</b>, Mijanur Rahaman, Md. Bipul Hossain, Anupam Kumar Bairagi, Apurba Adhikary</p>
+          <p class="ve">QPAIN · IEEE</p>
+          <div class="tags"><a class="tag" href="https://ieeexplore.ieee.org/document/11546498" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> Paper</a></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <h3>Optimized machine learning framework for lifestyle and dietary-based type 2 diabetes risk prediction</h3>
+          <p class="ve">ICCAD — Intl. Conf. on Control, Automation and Diagnosis</p>
+          <div class="tags"><span class="badge ok">Accepted</span></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <h3>Aquaculture water quality classification using SLO-optimized XGBoost with explainable AI</h3>
+          <p class="ve">SPICSCON — Intl. Conf. on Signal Processing, Information, Communication and Systems</p>
+          <div class="tags"><span class="badge ok">Accepted &amp; Presented</span></div>
+        </div>
+      </div>
+
+      <p class="group">Preprints</p>
+
+      <div class="pub">
+        <div class="yr">2025</div>
+        <div>
+          <h3>Generative AI for research: paradigms, tasks, evaluation, and best practices</h3>
+          <p class="au">Antu Kumar Guha, <b>Prosenjit Das</b>, Amit Bala, Sabah Ummie, Muhammad Enayetur Rahman, Md Nurul Absar Siddiky, Muhammad Rezaur Rahman</p>
+          <p class="ve">Preprints</p>
+          <div class="tags"><a class="tag" href="https://www.preprints.org/manuscript/202511.0421" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> Preprint</a></div>
+        </div>
+      </div>
+
+      <p class="group">Datasets</p>
+
+      <div class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <h3>KU-Bangla: a comprehensive Bangla dataset for language modeling and translation</h3>
+          <p class="au">Nasif Ahmed, Khandaker Rifat, <b>Prosenjit Das</b>, Mainul Islam Labib, Abdullah-Al Nahid</p>
+          <p class="ve">Mendeley Data, v1</p>
+          <div class="tags"><a class="tag" href="https://data.mendeley.com/datasets/kbhwt5kjkm/1" target="_blank" rel="noopener"><i class="fas fa-database"></i> Dataset</a></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="yr">2025</div>
+        <div>
+          <h3>KU-BD-Fish: high-resolution white-background and segmented images for species classification</h3>
+          <p class="au">Naim SM, Md Ashikkur Rahman, <b>Prosenjit Das</b>, Abdullah-Al Nahid</p>
+          <p class="ve">Mendeley Data, v3</p>
+          <div class="tags"><a class="tag" href="https://data.mendeley.com/datasets/n9m5bywxwc/2" target="_blank" rel="noopener"><i class="fas fa-database"></i> Dataset</a></div>
+        </div>
+      </div>
+
+      <p class="group">In progress</p>
+
+      <div class="pub">
+        <div class="yr">—</div>
+        <div>
+          <h3>Feature selection and hyperparameter optimization of XGBoost classifier using MGO algorithm for gallstone disease classification with SHAP-based explanations</h3>
+          <p class="ve">Journal paper</p>
+          <div class="tags"><span class="badge wait">Waiting for submission</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Programming &amp; ML</h3>
+          <ul><li>Python</li><li>C / C++</li><li>MATLAB</li><li>Machine learning frameworks</li></ul>
+        </div>
+        <div>
+          <h3>Office &amp; productivity</h3>
+          <ul><li>Microsoft Word</li><li>PowerPoint</li><li>Excel</li></ul>
+        </div>
+        <div>
+          <h3>Writing tools</h3>
+          <ul><li>LaTeX</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <h2>Awards &amp; Honors</h2>
+      <ul class="awards">
+        <li>
+          <i class="fas fa-trophy"></i>
+          <div><strong>1st Runner-Up, ML Blitz Competition</strong><span>Organized by IEEE KU Branch</span></div>
+        </li>
+        <li>
+          <i class="fas fa-medal"></i>
+          <div><strong>University Merit Scholarship, Khulna University (2025)</strong><span>Awarded for achieving a CGPA of 3.88 / 4.00 (top 3 in the discipline)</span></div>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="container">© 2026 Prosenjit Das · Khulna University</div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch(e){}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  apply(stored || (prefersDark ? 'dark' : 'light'));
+
+  toggle.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+  function apply(mode){
+    root.setAttribute('data-theme', mode);
+    toggle.innerHTML = mode === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+  }
+
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){ navLinks.classList.toggle('open'); });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinks.classList.remove('open'); });
+  });
+})();
+</script>
+</body>
+</html>
