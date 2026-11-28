@@ -204,7 +204,7 @@ footer{border-top:1px solid var(--border); padding:24px 0 40px; color:var(--mute
     </p>
     <div><a class="cv-btn" href="authors/cv/PROSENJIT_DAS_CV.pdf" download><i class="fas fa-file-alt"></i> Curriculum Vitae (PDF)</a></div>
     <p class="contact">
-      <i class="fas fa-envelope"></i> <a href="mailto:prosenjitdas0929@gmail.com">prosenjitdas0929@gmail.com</a><br>
+      <i class="fas fa-envelope"></i> <a href="mailto:prosenjitdas0929@gmail.com" target="_top" id="emailLink">prosenjitdas0929@gmail.com</a><br>
       <i class="fas fa-map-marker-alt"></i> Khulna-9208, Bangladesh
     </p>
     <div class="social">
@@ -237,7 +237,7 @@ footer{border-top:1px solid var(--border); padding:24px 0 40px; color:var(--mute
         </div>
         <div class="callout">
           <strong>Want to collaborate?</strong>
-          <span><a href="mailto:prosenjitdas0929@gmail.com">Send me an email</a>; I'm happy to talk about research.</span>
+          <span><a class="mail-link" href="mailto:prosenjitdas0929@gmail.com?subject=Research%20collaboration" target="_top">Send me an email</a>; I'm happy to talk about research.</span>
         </div>
       </div>
     </section>
@@ -251,6 +251,7 @@ footer{border-top:1px solid var(--border); padding:24px 0 40px; color:var(--mute
         <li><time>2026</time><span>Paper accepted and presented at SPICSCON on aquaculture water quality classification.</span></li>
         <li><time>2026</time><span>Paper on type 2 diabetes risk prediction accepted at ICCAD.</span></li>
         <li><time>2026</time><span>Released the KU-Bangla dataset for language modeling and translation on Mendeley Data.</span></li>
+        <li><time>2026</time><span>Received the Certificate of Achievement at Khulna University Day 2026 for exceptional service to the University and the community.</span></li>
         <li><time>2025</time><span>Received the University Merit Scholarship at Khulna University.</span></li>
       </ul>
     </section>
@@ -408,12 +409,16 @@ footer{border-top:1px solid var(--border); padding:24px 0 40px; color:var(--mute
       <h2>Awards &amp; Honors</h2>
       <ul class="awards">
         <li>
-          <i class="fas fa-trophy"></i>
-          <div><strong>1st Runner-Up, ML Blitz Competition</strong><span>Organized by IEEE KU Branch</span></div>
+          <i class="fas fa-certificate"></i>
+          <div><strong>Certificate of Achievement, Khulna University Day 2026</strong><span>Khulna University. Recognized for exceptional service to the University and the community.</span></div>
         </li>
         <li>
           <i class="fas fa-medal"></i>
-          <div><strong>University Merit Scholarship, Khulna University (2025)</strong><span>Awarded for achieving a CGPA of 3.88 / 4.00 (top 3 in the discipline)</span></div>
+          <div><strong>University Merit Scholarship, Khulna University (2025)</strong><span>Awarded for achieving a CGPA of 3.88 / 4.00 and ranking among the top 3 students in the discipline.</span></div>
+        </li>
+        <li>
+          <i class="fas fa-trophy"></i>
+          <div><strong>1st Runner-Up, ML Blitz Competition</strong><span>IEEE Khulna University Branch</span></div>
         </li>
       </ul>
     </section>
@@ -443,6 +448,21 @@ footer{border-top:1px solid var(--border); padding:24px 0 40px; color:var(--mute
     root.setAttribute('data-theme', mode);
     toggle.innerHTML = mode === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
   }
+
+  // If no mail app handles mailto:, the page stays visible; open Gmail compose as a fallback.
+  document.querySelectorAll('a.mail-link').forEach(function(a){
+    a.addEventListener('click', function(){
+      var left = false;
+      var mark = function(){ left = true; };
+      window.addEventListener('blur', mark, {once:true});
+      document.addEventListener('visibilitychange', mark, {once:true});
+      setTimeout(function(){
+        if (!left){
+          window.open('https://mail.google.com/mail/?view=cm&fs=1&to=prosenjitdas0929@gmail.com&su=Research%20collaboration', '_blank', 'noopener');
+        }
+      }, 900);
+    });
+  });
 
   var menuBtn = document.getElementById('menuBtn');
   var navLinks = document.getElementById('navLinks');
